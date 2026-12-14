@@ -1,5 +1,5 @@
 from os import listdir
-from os.path import isfile, join
+from os.path import join
 
 import natsort
 from brainglobe_utils.cells.cells import Cell, UntypedCell
@@ -102,13 +102,6 @@ class TiffFile:
         self.channels = channels
         self.channels_metadata = channels_metadata
         self.label = label
-
-    def files_exist(self):
-        """
-        Returns whether the tiffs actually exist on disk for all the channels
-        represented by this instance.
-        """
-        return all([isfile(tif) for tif in self.img_files])
 
     def as_cell(self, force_typed=True) -> Cell | UntypedCell:
         """

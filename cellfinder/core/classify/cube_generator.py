@@ -34,10 +34,6 @@ RandRange = Sequence[float] | Sequence[tuple[float, float]] | None
 _point_ax_map = {"x": 0, "y": 1, "z": 2}
 
 
-class StackSizeError(Exception):
-    pass
-
-
 def _read_data_send_cuboids(
     thread: ThreadWithExceptionMPSafe,
     dataset: "BaseImage",
