@@ -162,7 +162,8 @@ def main(
     dimensions : int
         Whether to run detection in 3D (a z-stack, the default) or 2D (a single
         plane). When 2, a 2D `signal_array` is accepted (and processed as a
-        depth-1 stack), and the 3D ball filter is collapsed to a 2D disk.
+        depth-1 stack), and the 3D ball filter is collapsed to a single plane,
+        weighted towards its centre.
     callback : Callable[int], optional
         A callback function that is called every time a plane has finished
         being processed. Called with the plane number that has finished.

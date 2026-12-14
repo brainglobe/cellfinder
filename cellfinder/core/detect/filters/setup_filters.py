@@ -252,8 +252,8 @@ class DetectionSettings:
     Whether the data is processed as 3d (a z-stack) or 2d (a single plane).
 
     When 2, the 3d ball filter is collapsed to a single plane (`ball_z_size`
-    is forced to 1 voxel), which makes the spherical kernel a 2d disk and the
-    structure detection operate per-plane.
+    is forced to 1 voxel). The kernel is then a circle weighted towards its
+    centre, and the structure detection operates per-plane.
     """
 
     def __getstate__(self):
