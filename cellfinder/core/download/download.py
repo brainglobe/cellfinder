@@ -89,7 +89,8 @@ def default_model(dimensions: int, has_background: bool) -> str:
 
 def validate_model_dimensions(model_name: str, dimensions: int) -> None:
     """
-    Raise `ValueError` if `model_name` does not build a `dimensions`D network.
+    Raise `ValueError` if `model_name` is one of the default models and
+    does not build a `dimensions`D network.
     """
     if model_name not in model_dimensions:
         return
