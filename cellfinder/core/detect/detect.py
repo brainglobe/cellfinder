@@ -64,6 +64,7 @@ def main(
     tiled_thresh_tile_size: float | None = None,
     dimensions: int = 3,
     callback: Optional[Callable[[int], None]] = None,
+    detect_centre_of_intensity: bool = False,
 ) -> List[Cell]:
     """
     Perform cell candidate detection on a 3D signal array.
@@ -161,10 +162,17 @@ def main(
     dimensions : int
         Whether to run detection in 3D (a z-stack, the default) or 2D (a single
         plane). When 2, a 2D `signal_array` is accepted (and processed as a
-        depth-1 stack), and the 3D ball filter is collapsed to a 2D disk.
+        depth-1 stack), and the 3D ball filter is collapsed to a single plane,
+        weighted towards its centre.
     callback : Callable[int], optional
         A callback function that is called every time a plane has finished
         being processed. Called with the plane number that has finished.
+    detect_centre_of_intensity : bool
+        If False, a candidate cell's center is just the mean of the positions
+        of all voxels marked as above background, or bright, in that candidate.
+        The voxel intensity is not taken into account. If True, the center is
+        calculated similar to the center of mass, but using the intensity. So
+        the center gets pulled towards the brighter voxels in the volume.
 
     Returns
     -------
@@ -239,6 +247,7 @@ def main(
         torch_device=torch_device,
         pin_memory=pin_memory,
         n_splitting_iter=n_splitting_iter,
+        detect_centre_of_intensity=detect_centre_of_intensity,
         dimensions=dimensions,
     )
 
