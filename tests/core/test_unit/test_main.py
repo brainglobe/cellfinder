@@ -153,7 +153,10 @@ def test_main_bad_dimensions(signal_array, background_array):
     [(True, "resnet50_2d"), (False, "resnet50_2d_1ch")],
 )
 @patch("cellfinder.core.detect.detect.main", return_value=[])
-@patch("cellfinder.core.tools.prep.prep_model_weights")
+@patch(
+    "cellfinder.core.tools.prep.prep_model_weights",
+    return_value="/some/weights.keras",
+)
 def test_2d_mode_selects_2d_model(
     mock_prep_weights,
     mock_detect,
@@ -162,8 +165,6 @@ def test_2d_mode_selects_2d_model(
     signal_array,
     background_array,
 ):
-    mock_prep_weights.return_value = "/some/weights.keras"
-
     main(
         signal_array=signal_array,
         background_array=background_array if background else None,
