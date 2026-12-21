@@ -743,7 +743,11 @@ class CurationWidget(QWidget):
         if self.signal_layer.source and self.signal_layer.source.path:
             sig_source = str(Path(self.signal_layer.source.path.resolve()))
         bg_source = ""
-        if self.has_background and self.background_layer.source and self.background_layer.source.path:
+        if (
+            self.has_background
+            and self.background_layer.source
+            and self.background_layer.source.path
+        ):
             bg_source = str(Path(self.background_layer.source.path.resolve()))
 
         def cube_section(cube_dir, cube_type):
