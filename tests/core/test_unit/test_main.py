@@ -2,6 +2,7 @@ from unittest.mock import patch
 
 import numpy as np
 import pytest
+from brainglobe_utils.cells.cells import Cell
 
 from cellfinder.core.main import main
 
@@ -112,3 +113,16 @@ def test_explicit_model_is_kept_without_background(
     )
 
     assert mock_prep_weights.call_args.args[2] == "resnet50_all"
+
+
+def test_skip_detect(signal_array, background_array):
+    cells = [Cell((10, 10, 2), Cell.UNKNOWN)]
+    points = main(
+        signal_array=signal_array,
+        background_array=background_array,
+        voxel_sizes=(5, 2, 2),
+        skip_detection=True,
+        skip_classification=True,
+        detected_cells=cells,
+    )
+    assert points == cells
