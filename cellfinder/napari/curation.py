@@ -733,6 +733,23 @@ class CurationWidget(QWidget):
         signal_stat, bg_stat = self._calculate_channel_stats()
         bg_channel = 1 if self.has_background else NO_BACKGROUND_CHANNEL
 
+        cells_dir = self.cell_cube_dir.relative_to(self.yaml_filename.parent)
+        non_cells_dir = self.no_cell_cube_dir.relative_to(
+            self.yaml_filename.parent
+        )
+
+        # napari includes the filename if the image layer came from a file
+        sig_source = ""
+        if self.signal_layer.source and self.signal_layer.source.path:
+            sig_source = str(Path(self.signal_layer.source.path.resolve()))
+        bg_source = ""
+        if (
+            self.has_background
+            and self.background_layer.source
+            and self.background_layer.source.path
+        ):
+            bg_source = str(Path(self.background_layer.source.path.resolve()))
+
         def cube_section(cube_dir, cube_type):
             section = {
                 "cube_dir": str(cube_dir),
@@ -742,6 +759,8 @@ class CurationWidget(QWidget):
                 "bg_channel": bg_channel,
                 "signal_mean": signal_stat[0],
                 "signal_std": signal_stat[1],
+                "signal_source": sig_source,
+                "background_source": bg_source,
             }
             if bg_stat is not None:
                 section["bg_mean"] = bg_stat[0]
@@ -749,8 +768,8 @@ class CurationWidget(QWidget):
             return section
 
         yaml_section = [
-            cube_section(self.cell_cube_dir, "cell"),
-            cube_section(self.no_cell_cube_dir, "no_cell"),
+            cube_section(cells_dir, "cell"),
+            cube_section(non_cells_dir, "no_cell"),
         ]
 
         yaml_contents = {"data": yaml_section}
