@@ -14,7 +14,7 @@ from cellfinder.core.train.train_yaml import depth_type
 def main(
     *,
     signal_array: types.array,
-    background_array: types.array,
+    background_array: Optional[types.array],
     voxel_sizes: Tuple[float, float, float],
     start_plane: int = 0,
     end_plane: int = -1,
@@ -52,6 +52,7 @@ def main(
     classify_callback: Optional[Callable[[int], None]] = None,
     detect_finished_callback: Optional[Callable[[list], None]] = None,
     classification_max_workers: int = 3,
+    detect_centre_of_intensity: bool = False,
     normalize_channels: bool = False,
     normalization_n_sampling_planes: int = 50,
 ) -> List[Cell]:
@@ -60,8 +61,12 @@ def main(
     ----------
     signal_array : numpy.ndarray or dask array
         3D array representing the signal data in z, y, x order.
-    background_array : numpy.ndarray or dask array
-        3D array representing the signal data in z, y, x order.
+    background_array : numpy.ndarray or dask array, optional
+        3D array representing the background (autofluorescence) data in
+        z, y, x order. If ``None``, classification runs on the signal
+        channel alone (single-channel mode). A single-channel
+        ``trained_model`` must then be supplied, since the default pretrained
+        weights are two-channel.
     voxel_sizes : 3-tuple of floats
         Size of your voxels in the z, y, and x dimensions (microns).
     start_plane : int
@@ -188,6 +193,13 @@ def main(
     classification_max_workers : int
         The max number of sub-processes to use for data loading / processing
         during classification. Defaults to 3.
+    detect_centre_of_intensity : bool
+        If False, a candidate cell's center is just the mean of the positions
+        of all voxels marked as above background, or bright, in that candidate.
+        The voxel intensity is not taken into account. If True, the center is
+        calculated similar to the center of mass, but using the intensity. So
+        the center gets pulled towards the brighter voxels in the volume.
+        Defaults to False.
     normalize_channels : bool
         If True, the signal and background data will be each normalized
         to a mean of zero and standard deviation of 1 before classification.
@@ -208,6 +220,8 @@ def main(
             raise FileNotFoundError(
                 f"Trained model not found: {trained_model}"
             )
+        if background_array is None and model == "resnet50_tv":
+            model = "resnet50_1ch"
         install_path = None
         model_weights = prep.prep_model_weights(
             model_weights, install_path, model
@@ -240,6 +254,7 @@ def main(
             split_ball_xy_size=split_ball_xy_size,
             split_ball_overlap_fraction=split_ball_overlap_fraction,
             n_splitting_iter=n_splitting_iter,
+            detect_centre_of_intensity=detect_centre_of_intensity,
         )
 
         if detect_finished_callback is not None:
