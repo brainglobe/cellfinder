@@ -261,7 +261,8 @@ def main(
             detect_finished_callback(points)
     else:
         points = detected_cells or []  # if None
-        detect_finished_callback(points)
+        if detect_finished_callback is not None:
+            detect_finished_callback(points)
 
     if not skip_classification:
         if len(points) > 0:
