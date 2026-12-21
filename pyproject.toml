@@ -35,7 +35,7 @@ dependencies = [
     "keras>=3.7.0",
     "pooch >= 1",
     "qtpy",
-    "torch>=2.4.1",
+    "torch>=2.4.1,<2.16",
     "tifffile",
     "tqdm",
     "qt-niu",
