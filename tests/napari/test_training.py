@@ -153,7 +153,7 @@ def test_run_with_yaml_files(get_training_widget, tmp_path, make_dummy_yaml):
     sys.version_info < (3, 13),
     reason="requires ThreadingMock, only available in Python 3.13+",
 )
-def test_args_properly_set(get_training_widget):
+def test_args_properly_set(get_training_widget, tmp_path):
     """
     Checks that training is run with parameters from GUI.
     """
@@ -161,14 +161,16 @@ def test_args_properly_set(get_training_widget):
 
     with patch(
         "cellfinder.napari.train.train.train_yaml", new_callable=ThreadingMock
-    ) as train_yaml:
-        # make default input valid - need yaml files (they don't technically
-        # have to exist)
+    ) as train_yaml, patch(
+        "cellfinder.napari.train.train_containers.Path.is_file", return_value=True
+    ):
+        # make default input valid - need mocked yaml files 
         virtual_yaml_files = (
             Path.home() / "file_1.yaml",
             Path.home() / "file_2.yaml",
         )
         get_training_widget.yaml_files.value = virtual_yaml_files
+        get_training_widget.output_directory.value = tmp_path
         get_training_widget.epochs.value = 77
         get_training_widget.batch_size.value = 27
         get_training_widget.test_fraction.value = 0.21

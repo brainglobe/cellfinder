@@ -236,7 +236,6 @@ def test_augment_translate(cube_with_side_dot, reorder, translate_sign):
         data_dim_order=data_dim_order,
     )
     assert augmenter.update_parameters(), "Parameters should be randomized"
-    # affine is needed for translate/rotate/scale
     assert augmenter.needs_isotropic
     assert augmenter._translate_trans is not None
     # the cube is not cube but cuboid, so need to make iso before transforming
@@ -277,7 +276,6 @@ def test_augment_rotate(cube_with_side_dot, reorder, angle):
         data_dim_order=data_dim_order,
     )
     assert augmenter.update_parameters(), "Parameters should be randomized"
-    # afine is needed for translate/rotate/scale
     assert augmenter.needs_isotropic
     assert augmenter._rotate_trans is not None
     # the cube is not cube but cuboid, so need to make iso before transforming
@@ -326,7 +324,6 @@ def test_augment_scale(cube_with_center_dot, reorder, scale):
         data_dim_order=data_dim_order,
     )
     assert augmenter.update_parameters(), "Parameters should be randomized"
-    # affine is needed for translate/rotate/scale
     assert augmenter.needs_isotropic
     assert augmenter._scale_trans is not None
     # the cube is not cube but cuboid, so need to make iso before transforming
@@ -371,7 +368,6 @@ def test_augment_intensity_multiply(
         data_dim_order=data_dim_order,
     )
     assert augmenter.update_parameters(), "Parameters should be randomized"
-    # affine is needed for translate/rotate/scale
     assert not augmenter.needs_isotropic
     assert augmenter._intensity_range is not None
     # the cube is not cube but cuboid
