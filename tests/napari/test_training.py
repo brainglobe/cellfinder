@@ -159,12 +159,17 @@ def test_args_properly_set(get_training_widget, tmp_path):
     """
     from unittest.mock import ThreadingMock
 
-    with patch(
-        "cellfinder.napari.train.train.train_yaml", new_callable=ThreadingMock
-    ) as train_yaml, patch(
-        "cellfinder.napari.train.train_containers.Path.is_file", return_value=True
+    with (
+        patch(
+            "cellfinder.napari.train.train.train_yaml",
+            new_callable=ThreadingMock,
+        ) as train_yaml,
+        patch(
+            "cellfinder.napari.train.train_containers.Path.is_file",
+            return_value=True,
+        ),
     ):
-        # make default input valid - need mocked yaml files 
+        # make default input valid - need mocked yaml files
         virtual_yaml_files = (
             Path.home() / "file_1.yaml",
             Path.home() / "file_2.yaml",
